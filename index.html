@@ -138,8 +138,8 @@
   .trust { display: flex; gap: 14px; color: var(--muted); font-size: var(--fs-sm); align-items: center; flex-wrap: wrap; justify-content: center; }
   /* Store posters already contain the approved gold halo and device frame. */
   .poster { min-width: 0; text-align: center; }
-  .poster img { width: 100%; height: auto; }
-  .poster figcaption { margin-top: 14px; color: var(--muted); font-size: var(--fs-sm); }
+  .poster img { display: block; width: 100%; height: auto; }
+  .poster figcaption { margin-top: 14px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
   @media (max-width: 800px) {
     .hero .wrap { grid-template-columns: minmax(0, 1fr); gap: 38px; }
     .hero .poster { width: 100%; max-width: 400px; margin: 0 auto; }
@@ -184,15 +184,22 @@
   .step h3::before { counter-increment: step; content: counter(step) '. '; color: var(--accent-ink); }
   .step p { color: var(--muted); font-size: var(--fs-sm); }
 
-  /* Each approved panel appears once: lesson above, the other five here. */
-  .gallery { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px 24px; margin-top: 40px; }
-  .gallery .poster { flex: 0 1 calc((100% - 48px) / 3); }
-  @media (max-width: 800px) { .gallery .poster { flex-basis: calc((100% - 24px) / 2); } }
-  @media (max-width: 520px) { .gallery .poster { flex-basis: 100%; max-width: 400px; } }
+  /* Six student screens. Keep the teacher screen beside the teaching notes. */
+  .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px 24px; margin-top: 48px; }
+  @media (max-width: 820px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .gallery { grid-template-columns: minmax(0, 400px); justify-content: center; } }
 
   /* ── 선생님 / 학부모 ── */
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-  @media (max-width: 760px) { .split { grid-template-columns: 1fr; } }
+  .teaching { display: grid; grid-template-columns: minmax(0, .78fr) repeat(2, minmax(0, 1fr)); gap: clamp(25px, 4vw, 68px); align-items: start; }
+  .mentor { margin: 0 auto; width: 100%; max-width: 288px; }
+  @media (max-width: 1000px) {
+    .teaching { grid-template-columns: minmax(200px, .65fr) minmax(0, 1fr); }
+    .mentor { grid-row: 1 / 3; align-self: center; }
+  }
+  @media (max-width: 760px) {
+    .teaching { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .mentor { grid-row: auto; width: min(78%, 280px); }
+  }
   .quiet-list { list-style: none; margin-top: 20px; display: grid; gap: 12px; }
   .quiet-list li { padding-left: 26px; position: relative; color: var(--muted); font-size: var(--fs-base); }
   .quiet-list li::before { content: '✓'; position: absolute; left: 0; color: var(--accent-ink); font-weight: 700; }
@@ -221,7 +228,7 @@
   footer .links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
   footer .tm { margin-top: 6px; font-size: var(--fs-xs); }
 </style>
-<link rel="stylesheet" href="studio.css?v=hero2">
+<link rel="stylesheet" href="studio.css?v=gallery3">
 <noscript><style>.hero-art{--art:url("assets/concerto.webp")}</style></noscript>
 </head>
 <body>
@@ -352,46 +359,46 @@
     </div>
   </section>
 
-  <section>
+  <section id="screens">
     <div class="wrap">
       <p class="eyebrow" data-i18n="eb6">앱 화면</p>
       <h2 data-i18n="h2shots">화면 몇 개만 미리 볼게요</h2>
       <div class="gallery">
         <figure class="poster">
           <img data-panel="piece" data-i18n-alt="altPiece" alt="곡 상세 — Cello Suite No. 1, Prelude의 악보 미리보기와 레슨 시작 버튼" width="864" height="1536" loading="lazy" decoding="async" sizes="(max-width: 520px) min(400px, calc(100vw - 44px)), (max-width: 800px) calc((100vw - 68px) / 2), 310px" src="assets/screenshots/piece-ko-864.56149db553d2.webp" srcset="assets/screenshots/piece-ko-432.5150522373d7.webp 432w, assets/screenshots/piece-ko-864.56149db553d2.webp 864w">
-          <figcaption data-i18n="g1">곡마다 악보·참고 음원·연습 계획이 함께 있어요.</figcaption>
+          <figcaption data-i18n="g1">곡을 고르고 목표일을 정해요.</figcaption>
         </figure>
         <figure class="poster">
           <img data-panel="progress" data-i18n-alt="altProgress" alt="연습 진도 — 음정·박자·셈여림·음색·자세 점수 오각형" width="864" height="1536" loading="lazy" decoding="async" sizes="(max-width: 520px) min(400px, calc(100vw - 44px)), (max-width: 800px) calc((100vw - 68px) / 2), 310px" src="assets/screenshots/progress-ko-864.7452fd0ef06a.webp" srcset="assets/screenshots/progress-ko-432.40afcaecfd30.webp 432w, assets/screenshots/progress-ko-864.7452fd0ef06a.webp 864w">
-          <figcaption data-i18n="gProgress">5가지 연주 요소를 함께 보고 변화를 확인해요.</figcaption>
+          <figcaption data-i18n="gProgress">연주가 어떻게 달라졌는지 봐요.</figcaption>
         </figure>
         <figure class="poster">
           <img data-panel="habit" data-i18n-alt="altHome" alt="홈 화면 — 목표를 달성한 날이 별로 표시된 10월 달력" width="864" height="1536" loading="lazy" decoding="async" sizes="(max-width: 520px) min(400px, calc(100vw - 44px)), (max-width: 800px) calc((100vw - 68px) / 2), 310px" src="assets/screenshots/habit-ko-864.834d691290ff.webp" srcset="assets/screenshots/habit-ko-432.17fd57b0f085.webp 432w, assets/screenshots/habit-ko-864.834d691290ff.webp 864w">
-          <figcaption data-i18n="g2">연습한 날이 달력에 쌓여요. 한 달에 골드 20일을 채우면 인증서를 받아요.</figcaption>
+          <figcaption data-i18n="g2">연습한 날을 달력에서 봐요.</figcaption>
         </figure>
         <figure class="poster">
           <img data-panel="library" data-i18n-alt="altLibrary" alt="라이브러리 — 악기별 모음곡·연습곡·협주곡 목록" width="864" height="1536" loading="lazy" decoding="async" sizes="(max-width: 520px) min(400px, calc(100vw - 44px)), (max-width: 800px) calc((100vw - 68px) / 2), 310px" src="assets/screenshots/library-ko-864.803776b22a3e.webp" srcset="assets/screenshots/library-ko-432.390d0af10876.webp 432w, assets/screenshots/library-ko-864.803776b22a3e.webp 864w">
-          <figcaption data-i18n="g3">악기마다 스케일, 에튀드, 곡이 있고 계속 늘어나요.</figcaption>
+          <figcaption data-i18n="g3">내 악기에 맞는 곡을 찾아요.</figcaption>
         </figure>
         <figure class="poster">
           <img data-panel="myscores" data-i18n-alt="altMyScores" alt="내 악보 — 앱이 읽은 Etude in D 악보 전체 보기" width="864" height="1536" loading="lazy" decoding="async" sizes="(max-width: 520px) min(400px, calc(100vw - 44px)), (max-width: 800px) calc((100vw - 68px) / 2), 310px" src="assets/screenshots/myscores-ko-864.d76bfb9eac5c.webp" srcset="assets/screenshots/myscores-ko-432.e9ef29f51a72.webp 432w, assets/screenshots/myscores-ko-864.d76bfb9eac5c.webp 864w">
-          <figcaption data-i18n="gMyScores">인쇄된 악보를 사진이나 PDF로 가져와 연습해요.</figcaption>
+          <figcaption data-i18n="gMyScores">내 악보로 연습해요.</figcaption>
         </figure>
         <figure class="poster">
           <img data-panel="classes" data-i18n-alt="altClasses" alt="클래스 — 레슨 시작 버튼과 청음·이론·음악사 클래스 목록" width="864" height="1536" loading="lazy" decoding="async" sizes="(max-width: 520px) min(400px, calc(100vw - 44px)), (max-width: 800px) calc((100vw - 68px) / 2), 310px" src="assets/screenshots/classes-ko-864.5b188194cfb8.webp" srcset="assets/screenshots/classes-ko-432.8ec736d18258.webp 432w, assets/screenshots/classes-ko-864.5b188194cfb8.webp 864w">
-          <figcaption data-i18n="gClasses">청음·이론·음악사·비브라토를 클래스로 배워요.</figcaption>
-        </figure>
-        <figure class="poster">
-          <img data-panel="teacher" data-i18n-alt="altTeacher" alt="선생님 화면 — 제자의 연습 기록과 달력" width="864" height="1536" loading="lazy" decoding="async" sizes="(max-width: 520px) min(400px, calc(100vw - 44px)), (max-width: 800px) calc((100vw - 68px) / 2), 310px" src="assets/screenshots/teacher-ko-864.60ff0e26bde0.webp" srcset="assets/screenshots/teacher-ko-432.577d4381af2d.webp 432w, assets/screenshots/teacher-ko-864.60ff0e26bde0.webp 864w">
-          <figcaption data-i18n="gTeacher">선생님은 제자의 연습 기록을 확인하고 숙제를 내요.</figcaption>
+          <figcaption data-i18n="gClasses">청음부터 비브라토까지 배워요.</figcaption>
         </figure>
       </div>
     </div>
   </section>
 
   <!-- 선생님 + 학부모 -->
-  <section>
-    <div class="wrap split">
+  <section id="teachers">
+    <div class="wrap teaching">
+        <figure class="poster mentor">
+          <img data-panel="teacher" data-i18n-alt="altTeacher" alt="선생님 화면 — 제자의 연습 기록과 달력" width="864" height="1536" loading="lazy" decoding="async" sizes="(max-width: 520px) min(400px, calc(100vw - 44px)), (max-width: 800px) calc((100vw - 68px) / 2), 310px" src="assets/screenshots/teacher-ko-864.60ff0e26bde0.webp" srcset="assets/screenshots/teacher-ko-432.577d4381af2d.webp 432w, assets/screenshots/teacher-ko-864.60ff0e26bde0.webp 864w">
+          <figcaption data-i18n="gTeacher">선생님이 보는 연습 기록</figcaption>
+        </figure>
       <div>
         <p class="eyebrow" data-i18n="eb3">선생님 연결</p>
         <h2 data-i18n="h2t">숙제와 지도 메모</h2>
@@ -529,13 +536,13 @@
       s3h: 'Mission', s3p: 'Repeat only the measures that need work, a few at a time. You can replay your take and reference audio.',
       s4h: 'Report', s4p: 'Scores build up day by day, and your practice shows in the calendar, certificates, and badges.',
       eb6: 'In the app', h2shots: 'A quick look inside',
-      gProgress: "Review your 5-axis scores together.",
-      g1: 'Every piece comes with its score, reference audio, and a plan.',
-      g2: 'Practice days fill the calendar. Twenty gold days in a month earns a certificate.',
-      g3: 'Each instrument has its own scales, etudes and pieces, and the library keeps growing.',
-      gMyScores: 'Bring in your printed part as a photo or PDF and practice it.',
-      gClasses: 'Take classes in ear training, theory, music history and vibrato.',
-      gTeacher: 'Teachers see their students’ practice record and assign homework.',
+      gProgress: "Track your progress.",
+      g1: "Set a goal date for a piece.",
+      g2: "See your practice days.",
+      g3: "Find music for your instrument.",
+      gMyScores: "Play from your own sheet music.",
+      gClasses: "Try ear training or vibrato.",
+      gTeacher: "The practice log a teacher sees",
       eb3: 'For teachers', h2t: "Homework and teaching notes",
       t1: "Connect through an <b>invite code</b> to view practice time, 5-axis scores, weak points and homework progress.",
       t2: "Your <b>teaching notes</b> appear in the student’s practice plan.",

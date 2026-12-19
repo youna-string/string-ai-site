@@ -61,7 +61,11 @@ h2{font-family:Baskerville,"Times New Roman",serif;font-size:clamp(36px,4.2vw,69
 #download .store-btns{margin:32px 0 20px}
 #download a.store-btn{color:#fff;background:#203048}
 #download .plans-note{max-width:67ch}
-.gallery{margin-top:48px}
+#teachers{background:linear-gradient(to bottom,#f4eee1,#f8f3e9)}
+.teaching h2,:lang(ko) .teaching h2{font-size:clamp(28px,2.5vw,42px);line-height:1.16;letter-spacing:-.025em;text-wrap:balance;word-break:keep-all}
+.teaching .quiet-list{gap:15px}
+.teaching .quiet-list li{font-size:clamp(15px,1.15vw,18px);padding-left:0;text-wrap:pretty}
+.teaching .quiet-list li:before{content:none}
 footer{background:#ede5d6}
 @media(min-width:821px) and (max-width:1110px){
  .top nav{gap:20px}.brand{font-size:22px}.top nav a{font-size:13px}

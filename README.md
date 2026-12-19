@@ -50,3 +50,7 @@ The store buttons are plain text with no logo. Apple says not to use the standal
 The round tab icons in `assets/string-triplet-*.png` use the original 1024 px app icon. They preserve the small numeral and warm gradient. Each PNG uses a circular mask with transparent corners and is rendered directly from the master at its declared size. Keep these files outside the generated store screenshot directory. The screenshot sync only owns the square store art.
 
 The opening image is preloaded from the link with ID `hero-preload`. Its complete image and dark lower background appear together after decoding. Slow or failed image requests leave a readable cream background with the store links available. Without JavaScript the page uses a CSS background. Keep the CSS and JavaScript cache versions in sync when changing the loading behavior.
+
+## Practice screens
+
+Six student posters form two rows of three on wide screens, three rows of two at 521–820 px, and a single column up to 520 px. The seventh poster sits with the teacher and parent information. Keep the teacher panel in the same localization map. Use short captions and allow text to wrap when a visitor enlarges it.
