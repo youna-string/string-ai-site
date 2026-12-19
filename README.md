@@ -44,3 +44,9 @@ This branch stays unpublished until the owner says to open: its photos and copy 
 No font CDN: the landing page loads Pretendard Regular and Bold from `assets/fonts/` (`scripts/build-fonts.mjs` packs the app's OTF files as WOFF2 with Node's own Brotli, no subsetting, SIL OFL licence alongside). The weights map as 400-500 to Regular and 600-900 to Bold. The consent and reset-password pages use the system font, like `consent/verified`. Visitors make no request to Google Fonts or jsDelivr.
 
 The store buttons are plain text with no logo. Apple says not to use the standalone Apple logo and to use only its own badge artwork; Google says the Play icon should not appear in marketing and to use the badge. To add the official badges later, use the unmodified files from Apple's marketing guidelines and Google's Partner Marketing Hub, with the Apple credit line in the footer.
+
+## Browser tabs and first paint
+
+The round tab icons in `assets/string-triplet-*.png` use the original 1024 px app icon. They preserve the small numeral and warm gradient. Each PNG uses a circular mask with transparent corners and is rendered directly from the master at its declared size. Keep these files outside the generated store screenshot directory. The screenshot sync only owns the square store art.
+
+The opening image is preloaded from the link with ID `hero-preload`. Its complete image and dark lower background appear together after decoding. Slow or failed image requests leave a readable cream background with the store links available. Without JavaScript the page uses a CSS background. Keep the CSS and JavaScript cache versions in sync when changing the loading behavior.

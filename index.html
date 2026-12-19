@@ -2,6 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
+<link id="hero-preload" rel="preload" as="image" href="assets/concerto.webp" fetchpriority="high">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>String AI</title>
 <meta name="description" content="String AI helps you practice violin, viola and cello: playing feedback, vibrato, ear training, theory and music history classes, your own printed parts and teacher homework. 바이올린·비올라·첼로 연습을 돕는 String AI.">
@@ -21,7 +22,11 @@
   @font-face { font-family: Pretendard; font-style: normal; font-weight: 400 500; font-display: swap; src: url('assets/fonts/Pretendard-Regular.woff2') format('woff2'); }
   @font-face { font-family: Pretendard; font-style: normal; font-weight: 600 900; font-display: swap; src: url('assets/fonts/Pretendard-Bold.woff2') format('woff2'); }
 </style>
-<link rel="icon" href="assets/screenshots/icon.ecf6ef3f0778.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/string-triplet-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/string-triplet-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/string-triplet-48.png">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/string-triplet-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/string-triplet-192.png">
 <style>
   /* 단일 룩 확정 (2026-08-21 사용자: "실제 앱 색깔 느낌으로")
      = 앱의 크림 라이트 팔레트(src/theme/colors.ts 미러)로 고정. 다크 변형 없음 —
@@ -216,7 +221,8 @@
   footer .links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
   footer .tm { margin-top: 6px; font-size: var(--fs-xs); }
 </style>
-<link rel="stylesheet" href="studio.css">
+<link rel="stylesheet" href="studio.css?v=hero2">
+<noscript><style>.hero-art{--art:url("assets/concerto.webp")}</style></noscript>
 </head>
 <body>
 
@@ -619,6 +625,6 @@
   //     lang 만 en 이 되어 서로 어긋나기 때문. JS 가 돌면 여기서 en 으로 바꾼다.
   applyLang(new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en');
 </script>
-<script src="studio.js"></script>
+<script src="studio.js?v=hero2"></script>
 </body>
 </html>
