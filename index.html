@@ -17,6 +17,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="String AI: Violin · Viola · Cello | 바이올린 · 비올라 · 첼로">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/Pretendard-Regular.woff2" crossorigin>
 <style>
   /* Fonts are files on this site (scripts/build-fonts.mjs, Pretendard, SIL OFL: assets/fonts/PRETENDARD-LICENSE-OFL.txt), so a visit makes no request to a font CDN. */
   @font-face { font-family: Pretendard; font-style: normal; font-weight: 400 500; font-display: swap; src: url('assets/fonts/Pretendard-Regular.woff2') format('woff2'); }
@@ -155,7 +156,6 @@
 
   /* ── 영상: 눌러야 받는다(이 사이트에 직접 둔 파일, 추적·쿠키 없음). 글은 왼쪽, 세로 영상 둘은 오른쪽에 살짝 어긋나게. ── */
   .watch { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 580px); gap: 48px; align-items: center; }
-  .watch .plans-note { max-width: 34em; }
   .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; }
   .vid:nth-child(2) { margin-top: 44px; }
   .vid-frame { position: relative; aspect-ratio: 9 / 16; border-radius: var(--r-xl); overflow: hidden; background: var(--surface); border: 1px solid var(--line); box-shadow: 0 14px 34px rgba(44, 44, 44, 0.14); }
@@ -179,6 +179,12 @@
 
   /* ── 절차 4단계 ── */
   .steps { counter-reset: step; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr)); gap: 16px; margin-top: 34px; }
+  /* 칸이 셋·넷일 때 마지막 칸만 다음 줄에 남지 않게: 셋 = 1줄 또는 한 칸씩, 넷 = 4 · 2+2 · 한 칸씩. */
+  .feats:has(> :nth-child(3):last-child), .steps:has(> :nth-child(3):last-child) { grid-template-columns: minmax(0, 1fr); }
+  .feats:has(> :nth-child(4):last-child), .steps:has(> :nth-child(4):last-child) { grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 560px) { .feats:has(> :nth-child(4):last-child), .steps:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 760px) { .feats:has(> :nth-child(3):last-child), .steps:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 1100px) { .feats:has(> :nth-child(4):last-child), .steps:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .step { border-left: 2px solid var(--accent); padding: 4px 0 4px 18px; }
   .step h3 { font-size: var(--fs-base); margin-bottom: 6px; }
   .step h3::before { counter-increment: step; content: counter(step) '. '; color: var(--accent-ink); }
@@ -228,7 +234,7 @@
   footer .links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
   footer .tm { margin-top: 6px; font-size: var(--fs-xs); }
 </style>
-<link rel="stylesheet" href="studio.css?v=gallery3">
+<link rel="stylesheet" href="studio.css?v=steady1">
 <noscript><style>.hero-art{--art:url("assets/concerto.webp")}</style></noscript>
 </head>
 <body>
@@ -250,7 +256,7 @@
     <div class="wrap"><div class="hero-copy">
       <p class="prelude" data-i18n="instruments">바이올린 · 비올라 · 첼로</p>
       <h1 data-i18n="heroH1">어디부터<br><em>연습할까?</em></h1>
-      <p class="sub" data-i18n="heroSub">한 소절을 연주하면 String AI가 음정과 박자를 듣고 다시 연습할 곳을 악보에 표시해 줘요.</p>
+      <p class="sub" data-i18n="heroSub">한 소절을 연주하면 String AI가 음정과 박자를 듣고, 부족한 부분을 집중적으로 연습시켜요.</p>
       <div class="cta-row"><div class="store-btns">
           <a class="store-btn" href="https://apps.apple.com/app/id6787829281" target="_blank" rel="noopener">
             <span data-i18n="ctaStore">App Store</span>
@@ -273,17 +279,16 @@
       <div>
         <p class="eyebrow" data-i18n="ebWatch">영상으로 보기</p>
         <h2 data-i18n="h2watch">어느 음을 다시 연습하면 좋을까요?</h2>
-        <p class="lede" data-i18n="ledeWatch">악보에 표시된 부분을 확인하고 두세 마디씩 다시 연주하는 과정을 영상으로 보세요.</p>
-        <p class="plans-note" data-i18n="noteWatch">AI 합성 음성으로 설명해요. 영상 속 점수는 예시예요.</p>
+        <p class="lede" data-i18n="ledeWatch">두세 마디씩 집중적으로 부분 연습을 진행합니다.</p>
       </div>
       <div class="videos">
         <figure class="vid">
           <div class="vid-frame" data-video="short"></div>
-          <figcaption><b data-i18n="vidShort">짧은 소개</b><span data-i18n="vidShortLen">35초</span></figcaption>
+          <figcaption><b data-i18n="vidShort">짧은 소개</b><span data-i18n="vidShortLen">35초 · AI 음성</span></figcaption>
         </figure>
         <figure class="vid">
           <div class="vid-frame" data-video="explain"></div>
-          <figcaption><b data-i18n="vidExplain">전체 설명</b><span data-i18n="vidExplainLen">1분 55초</span></figcaption>
+          <figcaption><b data-i18n="vidExplain">전체 설명</b><span data-i18n="vidExplainLen">1분 55초 · AI 음성</span></figcaption>
         </figure>
       </div>
     </div>
@@ -448,10 +453,10 @@
       <h2 data-i18n="h2faq">자주 묻는 질문</h2>
       <details>
         <summary data-i18n="q1">처음 배우는데 써도 되나요?</summary>
-        <p data-i18n="a1">네. 가입할 때 지금 실력을 고르고, 쉬운 스케일과 곡부터 시작할 수 있어요. 이론 클래스에서 음이름부터 배울 수도 있어요.</p>
+        <p data-i18n="a1">네. 가입할 때 지금 실력을 고르고, 쉬운 스케일과 곡부터 시작할 수 있답니다. 이론 클래스에서 음이름부터 배울 수도 있어요.</p>
       </details>
       <details>
-        <summary data-i18n="q2">어떤 곡이 있나요?</summary>
+        <summary data-i18n="q2">라이브러리에 어떤 곡들이 준비되어 있나요?</summary>
         <p data-i18n="a2">바이올린, 비올라, 첼로마다 스케일·에튀드·곡이 있고, 새 곡도 계속 추가되고 있어요. 찾는 곡이 없으면 앱에서 요청할 수 있어요.</p>
       </details>
       <details>
@@ -479,7 +484,6 @@
       <a href="mailto:stringaiapp@gmail.com" data-i18n="ftContact">문의</a>
     </div>
     <p>© 2026 String AI</p>
-    <p class="tm" data-i18n="heroCredit">첫 화면의 바이올린과 악보는 AI로 만든 이미지입니다.</p>
     <p class="tm" data-i18n="ftTm">App Store는 Apple Inc.의 서비스 마크이고, Google Play는 Google LLC의 상표입니다.</p>
   </div>
 </footer>
@@ -495,10 +499,9 @@
       navClasses: 'Classes', navMyScores: 'My Scores',
       ebWatch: 'Watch',
       h2watch: "See what to play again.",
-      ledeWatch: "Watch String AI mark the score and turn a few measures into a practice exercise.",
-      noteWatch: "AI-generated narration. Scores shown are examples.",
-      vidShort: 'The short version', vidShortLen: "32 seconds",
-      vidExplain: 'The full walkthrough', vidExplainLen: "1 min 45 sec",
+      ledeWatch: "You work on the parts that need it, two or three measures at a time.",
+      vidShort: 'The short version', vidShortLen: "32 seconds · AI voice",
+      vidExplain: 'The full walkthrough', vidExplainLen: "1 min 45 sec · AI voice",
       vidPlay: 'Play video',
       ebClasses: "Music classes",
       h2classes: "Vibrato, ear training, theory & music history",
@@ -525,7 +528,7 @@
       t4: "Assign <b>class lessons</b> as well as pieces, with a start date and duration.",
       instruments: 'Violin · Viola · Cello', navListen: 'Watch a lesson', navMember: 'Membership', filmTime: '0:32',
       heroH1: "Where should<br>we <em>begin?</em>",
-      heroSub: "Play a phrase. String AI listens for pitch and rhythm, then marks the notes to try again.",
+      heroSub: "Play a phrase. String AI listens for pitch and rhythm, then has you focus on the parts that need work.",
       ctaStore: "App Store",
       ctaPlay: "Google Play",
       trustAge: 'Ages 4+', trustCat: 'Music', trustTrial: "7-day free trial. No automatic charge.",
@@ -562,11 +565,10 @@
       planNote: "Available plans may vary by store and app version. Check the price and billing period in your store before buying. Subscriptions renew automatically until canceled. Manage or cancel in the store where you subscribed.",
       h2faq: 'Frequently asked',
       q1: "Can I use it as a beginner?", a1: "Yes. Choose your level when you sign up and start with easier scales and pieces. The theory class starts with note names.",
-      q2: "What music is included?", a2: "Violin, viola and cello each have scales, etudes and pieces, and we keep adding new pieces. If you can’t find a piece, you can request it in the app.",
+      q2: "What music is in the library?", a2: "Violin, viola and cello each have scales, etudes and pieces, and we keep adding new pieces. If you can’t find a piece, you can request it in the app.",
       q3: "Can I use it without a teacher?", a3: "Yes, you can use it on your own. If you have a teacher, you can connect with their invite code.",
       q4: "How long can I practice each day?", a4: "There is no daily or monthly lesson-time limit during your trial or subscription.",
       q5: "Is my child’s audio or video uploaded?", a5: "No. Performance audio and video are not uploaded to our servers. Lesson replays are temporary. Practice Room recordings stay on the device and can be deleted in the app. Save video also puts a copy in Photos, where your photo app settings apply.",
-      heroCredit: 'The opening image of the violin and sheet music was created with AI.',
       ftTm: 'App Store is a service mark of Apple Inc., registered in the U.S. and other countries. Google Play is a trademark of Google LLC.', ftTerms: 'Terms of Use', ftPrivacy: 'Privacy Policy', ftHealth: 'Consumer Health Data Privacy Policy', ftContact: 'Contact',
       altLesson: 'Lesson screen — marks on the score after a take',
       altProgress: 'Practice progress — a pentagon of pitch, rhythm, dynamics, tone, and posture scores',
