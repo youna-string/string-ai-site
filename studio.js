@@ -14,6 +14,8 @@ artwork.onload = () => {
   else revealArt();
 };
 artwork.src = document.getElementById('hero-preload').href;
+// The opening runs once. Without the class, switching language never replays it.
+setTimeout(() => document.documentElement.classList.remove('opening'), 2000);
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let queued = false;
 let heroHeight = hero.offsetHeight;

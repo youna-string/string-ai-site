@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <link id="hero-preload" rel="preload" as="image" href="assets/concerto.webp" fetchpriority="high">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("opening");</script>
 <title>String AI</title>
 <meta name="description" content="String AI helps you practice violin, viola and cello: playing feedback, vibrato, ear training, theory and music history classes, your own printed parts and teacher homework. 바이올린·비올라·첼로 연습을 돕는 String AI.">
 <!-- Link preview for messengers. The preview cannot switch language, so the description carries both, in the page's own reviewed lines. -->
@@ -190,10 +191,6 @@
   .step h3::before { counter-increment: step; content: counter(step) '. '; color: var(--accent-ink); }
   .step p { color: var(--muted); font-size: var(--fs-sm); }
 
-  /* Six student screens. Keep the teacher screen beside the teaching notes. */
-  .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 38px 24px; margin-top: 48px; }
-  @media (max-width: 820px) { .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  @media (max-width: 520px) { .gallery { grid-template-columns: minmax(0, 400px); justify-content: center; } }
 
   /* ── 선생님 / 학부모 ── */
   .teaching { display: grid; grid-template-columns: minmax(0, .78fr) repeat(2, minmax(0, 1fr)); gap: clamp(25px, 4vw, 68px); align-items: start; }
@@ -234,8 +231,8 @@
   footer .links { display: flex; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
   footer .tm { margin-top: 6px; font-size: var(--fs-xs); }
 </style>
-<link rel="stylesheet" href="studio.css?v=steady1">
-<noscript><style>.hero-art{--art:url("assets/concerto.webp")}</style></noscript>
+<link rel="stylesheet" href="studio.css?v=opening1">
+<noscript><style>.hero-art{--art:url("assets/concerto.webp");opacity:1;scale:1}</style></noscript>
 </head>
 <body>
 
@@ -295,11 +292,17 @@
   </section>
 
   <!-- 시그니처 설명 — 같은 사진을 반복하지 않는다 -->
-  <section>
+  <section id="feedback">
     <div class="wrap">
+      <div class="lead"><div>
       <p class="eyebrow" data-i18n="eb1">연주 피드백</p>
       <h2 data-i18n="h2feat">연주를 듣고 연습할 부분을 알려 줘요</h2>
       <p class="lede" data-i18n="ledeFeat">연주를 마치면 측정한 항목의 피드백을 보고, 필요한 구간을 미션으로 다시 연습합니다.</p>
+      </div>
+        <figure class="poster lesson-shot">
+          <img data-panel="lesson" data-i18n-alt="altLesson" alt="레슨 화면 — 연주를 마친 뒤 악보에 남은 표시" width="864" height="1536" loading="lazy" decoding="async" sizes="(max-width: 820px) calc(100vw - 52px), 620px" src="assets/screenshots/lesson-ko-864.31b2b170dbf5.webp" srcset="assets/screenshots/lesson-ko-432.66071964e710.webp 432w, assets/screenshots/lesson-ko-864.31b2b170dbf5.webp 864w">
+        </figure>
+      </div>
       <div class="feats">
         <article class="feat">
           <h3 data-i18n="f1h">5가지 연주 요소 채점</h3>
@@ -318,7 +321,7 @@
   </section>
 
   <!-- 절차 -->
-  <section>
+  <section id="flow">
     <div class="wrap">
       <p class="eyebrow" data-i18n="eb2">레슨 순서</p>
       <h2 data-i18n="h2how">레슨은 이렇게 흘러가요</h2>
@@ -331,10 +334,10 @@
     </div>
   </section>
 
-  <!-- 앱 화면 갤러리 -->
-  <!-- Classes: text only; capture the released 1.0.4 UI before adding images. -->
+  <!-- 클래스·내 악보 화면은 갤러리가 아니라 그 설명 옆에 한 번만 둔다. -->
   <section id="classes">
-    <div class="wrap">
+    <div class="wrap side">
+      <div class="side-copy">
       <p class="eyebrow" data-i18n="ebClasses">음악 클래스</p>
       <h2 data-i18n="h2classes">비브라토·청음·이론·음악사</h2>
       <p class="lede" data-i18n="classesIntro">설명을 보고 직접 연습하거나 확인 문제를 풀어 보세요. 청음·이론·음악사는 단원 확인에서 배운 내용을 다시 짚어요.</p>
@@ -345,12 +348,18 @@
         <div class="feat"><h3 data-i18n="classHh">음악사</h3><p data-i18n="classHp">시대별 작곡가와 음악을 살펴봐요. 수업의 확인 문제를 풀고, 단원 확인에서 다시 정리해요.</p></div>
       </div>
       <p class="plans-note" data-i18n="classHomework">연결된 선생님이 클래스 수업을 숙제로 낼 수 있어요. 학생은 오늘의 숙제에서 수업을 열고, 선생님은 완료 여부를 확인해요.</p>
+      </div>
+        <figure class="poster">
+          <img data-panel="classes" data-i18n-alt="altClasses" alt="클래스 — 레슨 시작 버튼과 청음·이론·음악사 클래스 목록" width="864" height="1536" loading="lazy" decoding="async" sizes="(max-width: 520px) min(400px, calc(100vw - 44px)), (max-width: 800px) calc((100vw - 68px) / 2), 310px" src="assets/screenshots/classes-ko-864.5b188194cfb8.webp" srcset="assets/screenshots/classes-ko-432.8ec736d18258.webp 432w, assets/screenshots/classes-ko-864.5b188194cfb8.webp 864w">
+          <figcaption data-i18n="gClasses">청음부터 비브라토까지 배워요.</figcaption>
+        </figure>
     </div>
   </section>
 
   <!-- My Scores: no accuracy or unrestricted-import claims. -->
   <section id="my-scores">
-    <div class="wrap">
+    <div class="wrap side flip">
+      <div class="side-copy">
       <p class="eyebrow" data-i18n="ebMyScores">내 악보</p>
       <h2 data-i18n="h2myScores">가져오고 고쳐서 연습하기</h2>
       <p class="lede" data-i18n="myScoresIntro">학생 계정에서 내 악기의 인쇄된 파트 악보를 파일·사진·카메라로 가져오세요. 앱이 기기 안에서 읽은 악보로 연습할 수 있어요.</p>
@@ -360,9 +369,15 @@
         <div class="step"><h3 data-i18n="myLessonH">레슨하기</h3><p data-i18n="myLessonP">들어 보고 연습할 마디를 골라 레슨을 시작해요.</p></div>
       </div>
       <p class="plans-note" data-i18n="myScoresPrivacy">악보·수정 내용·결과는 이 기기에만 남아요. 연결된 선생님은 연습 시간을 보고, 제목 알리기를 켜면 내가 적은 제목과 악기도 볼 수 있어요. 그 제목을 숙제로 낼 수 있지만 악보 자체는 볼 수 없어요.</p>
+      </div>
+        <figure class="poster">
+          <img data-panel="myscores" data-i18n-alt="altMyScores" alt="내 악보 — 앱이 읽은 Etude in D 악보 전체 보기" width="864" height="1536" loading="lazy" decoding="async" sizes="(max-width: 520px) min(400px, calc(100vw - 44px)), (max-width: 800px) calc((100vw - 68px) / 2), 310px" src="assets/screenshots/myscores-ko-864.d76bfb9eac5c.webp" srcset="assets/screenshots/myscores-ko-432.e9ef29f51a72.webp 432w, assets/screenshots/myscores-ko-864.d76bfb9eac5c.webp 864w">
+          <figcaption data-i18n="gMyScores">내 악보로 연습해요.</figcaption>
+        </figure>
     </div>
   </section>
 
+  <!-- 앱 화면 갤러리: 넷. 좁은 화면에서는 옆으로 민다. -->
   <section id="screens">
     <div class="wrap">
       <p class="eyebrow" data-i18n="eb6">앱 화면</p>
@@ -383,14 +398,6 @@
         <figure class="poster">
           <img data-panel="library" data-i18n-alt="altLibrary" alt="라이브러리 — 악기별 모음곡·연습곡·협주곡 목록" width="864" height="1536" loading="lazy" decoding="async" sizes="(max-width: 520px) min(400px, calc(100vw - 44px)), (max-width: 800px) calc((100vw - 68px) / 2), 310px" src="assets/screenshots/library-ko-864.803776b22a3e.webp" srcset="assets/screenshots/library-ko-432.390d0af10876.webp 432w, assets/screenshots/library-ko-864.803776b22a3e.webp 864w">
           <figcaption data-i18n="g3">내 악기에 맞는 곡을 찾아요.</figcaption>
-        </figure>
-        <figure class="poster">
-          <img data-panel="myscores" data-i18n-alt="altMyScores" alt="내 악보 — 앱이 읽은 Etude in D 악보 전체 보기" width="864" height="1536" loading="lazy" decoding="async" sizes="(max-width: 520px) min(400px, calc(100vw - 44px)), (max-width: 800px) calc((100vw - 68px) / 2), 310px" src="assets/screenshots/myscores-ko-864.d76bfb9eac5c.webp" srcset="assets/screenshots/myscores-ko-432.e9ef29f51a72.webp 432w, assets/screenshots/myscores-ko-864.d76bfb9eac5c.webp 864w">
-          <figcaption data-i18n="gMyScores">내 악보로 연습해요.</figcaption>
-        </figure>
-        <figure class="poster">
-          <img data-panel="classes" data-i18n-alt="altClasses" alt="클래스 — 레슨 시작 버튼과 청음·이론·음악사 클래스 목록" width="864" height="1536" loading="lazy" decoding="async" sizes="(max-width: 520px) min(400px, calc(100vw - 44px)), (max-width: 800px) calc((100vw - 68px) / 2), 310px" src="assets/screenshots/classes-ko-864.5b188194cfb8.webp" srcset="assets/screenshots/classes-ko-432.8ec736d18258.webp 432w, assets/screenshots/classes-ko-864.5b188194cfb8.webp 864w">
-          <figcaption data-i18n="gClasses">청음부터 비브라토까지 배워요.</figcaption>
         </figure>
       </div>
     </div>
@@ -447,10 +454,11 @@
   </section>
 
   <!-- FAQ -->
-  <section>
+  <section id="faq">
     <div class="wrap">
-      <p class="eyebrow">FAQ</p>
-      <h2 data-i18n="h2faq">자주 묻는 질문</h2>
+      <div><p class="eyebrow">FAQ</p>
+      <h2 data-i18n="h2faq">자주 묻는 질문</h2></div>
+      <div>
       <details>
         <summary data-i18n="q1">처음 배우는데 써도 되나요?</summary>
         <p data-i18n="a1">네. 가입할 때 지금 실력을 고르고, 쉬운 스케일과 곡부터 시작할 수 있답니다. 이론 클래스에서 음이름부터 배울 수도 있어요.</p>
@@ -471,6 +479,7 @@
         <summary data-i18n="q5">아이가 연주한 소리나 영상이 어디에 올라가나요?</summary>
         <p data-i18n="a5">아니요. 연주 음성·영상은 서버에 올리지 않아요. 레슨 다시보기는 임시 보관하고, 연습실 녹화는 기기에 저장해 앱에서 삭제할 수 있어요. '영상 저장'을 누르면 사진첩에도 사본이 생기며 사진 앱 설정을 따라요.</p>
       </details>
+      </div>
     </div>
   </section>
 </main>
@@ -641,6 +650,6 @@
   //     lang 만 en 이 되어 서로 어긋나기 때문. JS 가 돌면 여기서 en 으로 바꾼다.
   applyLang(new URLSearchParams(location.search).get('lang')==='ko'?'ko':'en');
 </script>
-<script src="studio.js?v=hero2"></script>
+<script src="studio.js?v=opening1"></script>
 </body>
 </html>

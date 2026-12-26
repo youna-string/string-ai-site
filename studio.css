@@ -155,5 +155,97 @@ footer{background:#ede5d6}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.hero-art{transform:none!important}}
 
-.hero{background:#faf0dc}.hero.art-ready{background:linear-gradient(to top,#14213b 0%,#14213b 24%,#faf0dc 25%,#faf0dc)}.hero .cta-row{width:max-content;max-width:100%}.hero::after{opacity:.06}.film-length{color:#364253} .hero .wrap{flex:none}
+.hero{background:#faf0dc}.hero .cta-row{width:max-content;max-width:100%}.hero::after{opacity:.06}.film-length{color:#364253} .hero .wrap{flex:none}
 @media(max-width:820px){.hero-art{flex-grow:0;height:auto;width:100%}.hero{min-height:0}.hero .wrap{margin:0 auto}}
+
+/* ── 색의 흐름: 첫 화면 그림의 남색·파랑·주황을 아래까지 잇는다 ── */
+:root{--navy:#14213b;--navy-deep:#0e182c;--slate:#4d657b;--ember:#e6935a;--on-navy:#f8f1e3;--on-navy-soft:#c3cad6}
+section+section{border-top:0}.hero h1 em{display:inline-block}
+main>section:not(.hero){padding:clamp(56px,6.9vw,118px) 0}main>#feedback:not(.hero){padding-top:clamp(8px,1.4vw,24px)}
+.vid:nth-child(2){margin-top:0}.videos{align-items:start}
+.plans-note{max-width:60em;text-wrap:pretty}
+
+/* 앱 화면 그림: 위 제목과 아래 로고는 자르고 화면만 보인다(제목은 옆 글이 말한다) */
+.poster img{aspect-ratio:432/530;object-fit:cover;object-position:50% 62%;border-radius:18px}
+.lesson-shot img{aspect-ratio:432/292;object-position:50% 57%}
+.lead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(28px,5vw,88px);align-items:center}
+.side{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:clamp(30px,6vw,108px);align-items:center}
+.side.flip{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}.side.flip .poster{order:-1}
+.side .feats,.side .steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.side.flip .steps{grid-template-columns:minmax(0,1fr)!important;gap:0;margin-top:34px}
+.side.flip .step{display:grid;grid-template-columns:10em minmax(0,1fr);gap:20px;align-items:baseline;padding:20px 0}
+.side.flip .step h3{margin:0;display:flex;align-items:baseline;gap:14px}.side.flip .step h3::before{margin:0;flex:none}
+
+/* 레슨 순서: 남색 바탕에 줄 하나, 네 점 */
+#flow{background:var(--navy);color:var(--on-navy)}
+#flow .eyebrow,#flow .step h3::before{color:var(--ember)}
+#flow h2,#flow h3{color:var(--on-navy)}#flow .step p{color:var(--on-navy-soft)}
+#flow .steps{position:relative;margin-top:56px}
+#flow .steps::before{content:"";position:absolute;left:0;right:0;top:5px;height:1px;background:linear-gradient(90deg,var(--ember),#e6935a55);transform-origin:0 50%}
+#flow .step{position:relative;border:0;padding-top:34px}
+#flow .step::before{content:"";position:absolute;left:0;top:0;width:11px;height:11px;border-radius:50%;background:var(--navy);box-shadow:inset 0 0 0 2px var(--ember)}
+
+/* 앱 화면 넷 */
+#screens{background:var(--slate);color:var(--on-navy)}#screens h2{color:var(--on-navy)}#screens .eyebrow{color:#ffdcc0}
+#screens .poster img{box-shadow:0 22px 44px #14213b38}.side .poster img,.lesson-shot img{box-shadow:0 20px 44px #3a2a141f}
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.7vw,28px);margin-top:44px}
+#screens .poster figcaption{color:var(--on-navy);font-size:15px;text-align:left}
+#teachers{background:var(--ground)}
+
+/* 플랜: 첫 화면의 띠를 다시 */
+#download{position:relative;isolation:isolate;overflow:hidden;background:var(--navy);color:var(--on-navy)}
+#download::before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 560' preserveAspectRatio='none'%3E%3Cpath d='M1440 0H905C1010 150 1080 330 1440 430Z' fill='%23c9733e'/%3E%3Cpath d='M1440 0H1035C1090 120 1190 270 1440 330Z' fill='%238a9bad'/%3E%3Cpath d='M1440 0H1190C1215 80 1290 180 1440 222Z' fill='%23f3e6cd'/%3E%3C/svg%3E") right top/100% 100% no-repeat}
+#download::after{content:"";position:absolute;inset:0;z-index:-1;background:url('assets/grain.svg');mix-blend-mode:multiply;opacity:.12;pointer-events:none}
+#download h2{color:var(--on-navy)}#download .eyebrow{color:var(--ember)}#download .lede,#download .plans-note{color:var(--on-navy-soft)}
+#download .lede{max-width:34em}#download .plans-note{max-width:46em}
+#download a.store-btn{background:var(--on-navy);color:var(--navy)}
+#download a.store-btn:nth-child(2){background:transparent;color:var(--on-navy);box-shadow:inset 0 0 0 1px #f8f1e38a}
+
+#faq .wrap{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1fr);gap:clamp(28px,6vw,108px);align-items:start}
+#faq details:first-child{border-top:1px solid var(--line)}
+#faq details{padding:21px 0}#faq summary{font-size:17px;font-weight:600}
+footer{background:var(--navy-deep);border:0;color:#a9b2c1}
+footer a{color:var(--on-navy)}footer .tm{color:#8d97a8}
+
+@media(max-width:1000px){
+ .side,.side.flip{grid-template-columns:minmax(0,1fr) minmax(0,.62fr);gap:34px}
+ .side.flip{grid-template-columns:minmax(0,.62fr) minmax(0,1fr)}
+ .side.flip .step{grid-template-columns:minmax(0,1fr);gap:8px}
+}
+@media(max-width:820px){
+ .lead,.side,.side.flip,#faq .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+ .side .poster,.side.flip .poster{order:0;width:min(100%,430px);margin:0 auto}
+ .side .feats{grid-template-columns:minmax(0,1fr)!important}
+ #faq .wrap{gap:8px}
+ /* 앱 화면은 옆으로 민다: 다음 장이 살짝 보인다 */
+ .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin:30px calc(-1*var(--gap)) 0;padding:0 var(--gap) 6px;scroll-padding-left:var(--gap);scrollbar-width:none}
+ .gallery::-webkit-scrollbar{display:none}
+ .gallery .poster{flex:0 0 min(74%,330px);scroll-snap-align:start}
+ #download::before{background-size:min(100%,480px) 132px}
+}
+@media(max-width:559px){
+ #flow .steps{gap:0;margin-top:34px}
+ #flow .steps::before{left:5px;right:auto;top:6px;bottom:60px;width:1px;height:auto;background:linear-gradient(180deg,var(--ember),#e6935a55);transform-origin:50% 0}
+ #flow .step{padding:0 0 30px 32px}#flow .step:last-child{padding-bottom:0}
+ #flow .step h3::before{display:inline;margin:0 12px 0 0}
+}
+
+/* ── 여는 장면: 바이올린이 천천히 자리를 잡고, 글이 한 줄씩 올라온다. 약 1.3초 한 번만 ── */
+@media(prefers-reduced-motion:no-preference){
+ .hero-art{opacity:0;scale:1.055;transition:opacity .95s ease-out,scale 2.1s cubic-bezier(.16,1,.3,1)}
+ .art-ready .hero-art{opacity:1;scale:1}
+ .opening .top{animation:appear .8s ease-out both}
+ .opening .prelude,.opening .hero h1,.opening .hero h1 em,.opening .hero .sub,.opening .hero .store-btns,.opening .hero .trial,.opening .hero .film{animation:enter .95s cubic-bezier(.16,1,.3,1) both}
+  .opening .hero h1{animation-delay:.1s}.opening .hero h1 em{animation-delay:.22s}
+ .opening .hero .sub{animation-delay:.36s}.opening .hero .store-btns{animation-delay:.48s}
+ .opening .hero .trial{animation-delay:.58s}.opening .hero .film{animation-delay:.66s}
+ .opening .prelude:before{transform-origin:0 50%;animation:draw .9s .15s cubic-bezier(.16,1,.3,1) both}
+ @keyframes appear{from{opacity:0}}
+ @keyframes enter{from{opacity:0;transform:translateY(26px)}}
+ @keyframes draw{from{transform:scaleX(0)}}
+ @supports(animation-timeline:view()){
+  #flow .steps::before{animation:draw linear both;animation-timeline:view();animation-range:entry 10% cover 42%}
+  @media(max-width:559px){#flow .steps::before{animation-name:drop}}
+  @keyframes drop{from{transform:scaleY(0)}}
+ }
+}

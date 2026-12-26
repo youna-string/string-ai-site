@@ -4,7 +4,7 @@ Static GitHub Pages site for `stringaiapp.com` (`CNAME`). No framework build or 
 
 ## Screenshots
 
-The landing page uses the approved September 12 cream/charcoal/gold-ring posters: lesson once in the hero, then mission, piece, progress, habit, and library once in the gallery. The poster already contains its device frame and gold halo, so the website adds neither another frame nor rotation/cropping.
+The landing page uses the approved cream/charcoal/gold-ring posters, each once (placement: "Practice screens" below). The poster already contains its device frame and gold halo, so the website adds neither another frame nor rotation. CSS only crops the poster heading and logo.
 
 Source owner: `../string-ai-app/store-assets/screenshots/compose.mjs` and its canonical `out/play-phone/{en,ko}/` PNGs. The phone canvas is 1080×1920; the same approved six-panel design serves the website. Website files are derived, never alternative UI illustrations.
 
@@ -49,8 +49,12 @@ The store buttons are plain text with no logo. Apple says not to use the standal
 
 The round tab icons in `assets/string-triplet-*.png` use the original 1024 px app icon. They preserve the small numeral and warm gradient. Each PNG uses a circular mask with transparent corners and is rendered directly from the master at its declared size. Keep these files outside the generated store screenshot directory. The screenshot sync only owns the square store art.
 
-The opening image is preloaded from the link with ID `hero-preload`. Its complete image and dark lower background appear together after decoding. Slow or failed image requests leave a readable cream background with the store links available. Without JavaScript the page uses a CSS background. Keep the CSS and JavaScript cache versions in sync when changing the loading behavior.
+The opening image is preloaded from the link with ID `hero-preload`. After the whole image is decoded it fades in and settles while the heading, copy and buttons rise once (`opening` class on `<html>`, removed after 2 seconds so a language switch never replays it). Button sizes never change during the opening, and reduced-motion visitors get the finished page. Slow or failed image requests leave a readable cream background with the store links available. Without JavaScript the page uses a CSS background. Keep the CSS and JavaScript cache versions in sync when changing the loading behavior.
 
 ## Practice screens
 
-Six student posters form two rows of three on wide screens, three rows of two at 521–820 px, and a single column up to 520 px. The seventh poster sits with the teacher and parent information. Keep the teacher panel in the same localization map. Use short captions and allow text to wrap when a visitor enlarges it.
+The lesson, Classes and My Scores screens sit beside the text they belong to. The gallery keeps four screens (piece, progress, habit, library): one row above 820 px, a sideways swipe with scroll snapping below. The teacher screen sits with the teacher and parent information. CSS crops each poster to its device, because the words beside it already say what the poster heading says. Keep all eight panels in the same localization map, use short captions, and allow text to wrap when a visitor enlarges it.
+
+## Colour bands
+
+The page repeats the colours of the opening artwork: navy (`--navy`) for the lesson steps, plans and footer, cream for classes, slate (`--slate`) for the gallery, and orange only for small labels, the step line and the wave in the plans band. Text on every band keeps a contrast of at least 4.5:1. Keep the wave clear of the plans heading on phones (English wraps wider than Korean).
