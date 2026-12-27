@@ -51,6 +51,10 @@ The round tab icons in `assets/string-triplet-*.png` use the original 1024 px ap
 
 The opening image is preloaded from the link with ID `hero-preload`. After the whole image is decoded it fades in and settles while the heading, copy and buttons rise once (`opening` class on `<html>`, removed after 2 seconds so a language switch never replays it). Button sizes never change during the opening, and reduced-motion visitors get the finished page. Slow or failed image requests leave a readable cream background with the store links available. Without JavaScript the page uses a CSS background. Keep the CSS and JavaScript cache versions in sync when changing the loading behavior.
 
+## Switching language
+
+Everything changes in one step. `switchLang()` marks the button at once, waits for the Korean fonts and the pictures now on screen (900 ms at most), then calls `applyLang()`. The fonts are fetched ahead of time, 600 ms after the page has loaded (skipped in data-saver mode) and again on hover, touch or focus. Without this the Bold font (800 KB, not subset because of its licence) starts downloading at the click and the text changes twice. `switchLang()` also removes the `opening` class, so a new heading never replays the opening.
+
 ## Practice screens
 
 The lesson, Classes and My Scores screens sit beside the text they belong to. The gallery keeps four screens (piece, progress, habit, library): one row above 820 px, a sideways swipe with scroll snapping below. The teacher screen sits with the teacher and parent information. CSS crops each poster to its device, because the words beside it already say what the poster heading says. Keep all eight panels in the same localization map, use short captions, and allow text to wrap when a visitor enlarges it.

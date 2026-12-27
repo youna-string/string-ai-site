@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <link id="hero-preload" rel="preload" as="image" href="assets/concerto.webp" fetchpriority="high">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>document.documentElement.classList.add("opening");</script>
+<script>
+document.documentElement.classList.add("opening");
+if (new URLSearchParams(location.search).get("lang") === "ko") document.head.append(Object.assign(document.createElement("link"), { rel: "preload", as: "font", type: "font/woff2", crossOrigin: "anonymous", href: "assets/fonts/Pretendard-Bold.woff2" }));
+</script>
 <title>String AI</title>
 <meta name="description" content="String AI helps you practice violin, viola and cello: playing feedback, vibrato, ear training, theory and music history classes, your own printed parts and teacher homework. 바이올린·비올라·첼로 연습을 돕는 String AI.">
 <!-- Link preview for messengers. The preview cannot switch language, so the description carries both, in the page's own reviewed lines. -->
@@ -596,12 +599,13 @@
   // 영상은 언어마다 한 벌. 사이트에 직접 둔 파일이라 눌렀을 때만 받고, 외부로 나가는 요청이 없다.
   const videoOf = (name, lang) => ({ src: `videos/ad-${name}-${lang}.mp4?v=20261217`, poster: `assets/videos/${name}-${lang}.jpg` });
   I18N.ko.vidPlay = '영상 재생';
+  const readyPosters = new Map(); // 다 받아 둔 표지 — 그대로 꽂으면 빈 칸이 안 보인다
   function showPoster(frame, lang) {
     const v = videoOf(frame.dataset.video, lang);
     const link = document.createElement('a');
     link.href = v.src;
     link.setAttribute('aria-label', `${I18N[lang].vidPlay}: ${I18N[lang][frame.dataset.video === 'short' ? 'vidShort' : 'vidExplain']}`);
-    const img = document.createElement('img');
+    const img = readyPosters.get(v.poster) ?? document.createElement('img');
     img.src = v.poster; img.alt = ''; img.loading = 'lazy'; img.decoding = 'async'; img.width = frame.dataset.video === 'short' ? 540 : 960; img.height = frame.dataset.video === 'short' ? 960 : 540;
     const icon = document.createElement('span');
     icon.className = 'vid-icon';
@@ -619,6 +623,7 @@
   }
   // 언어 적용을 한 곳으로 — 클릭과 첫 로드가 **같은 경로**를 쓴다.
   //   두 벌로 두면 한쪽만 고쳐질 때 "버튼은 영어인데 본문은 한글" 같은 게 생긴다.
+  const showPressed = (lang) => document.querySelectorAll('.langs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
   function applyLang(lang) {
     if (!I18N[lang]) return;
     document.documentElement.lang = lang;
@@ -628,9 +633,7 @@
       el.srcset = shot.srcset;
       el.src = shot.src;
     });
-    document.querySelectorAll('.langs button').forEach((b) => {
-      b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
-    });
+    showPressed(lang);
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const v = I18N[lang][el.dataset.i18n];
       if (v !== undefined) el.innerHTML = v;
@@ -641,9 +644,44 @@
     });
     document.querySelectorAll('[data-video]').forEach((frame) => showPoster(frame, lang));
   }
+  // 언어를 누르면 글꼴과 지금 보이는 사진을 먼저 갖추고 한 번에 바꾼다.
+  //   굵은 한글 글꼴(800KB, 라이선스 때문에 줄이지 않는다)을 누른 뒤에야 받으면 잠깐 다른 글꼴로 보였다가 바뀐다.
+  const koreanFonts = () => (document.fonts ? Promise.all(['400', '700'].map((w) => document.fonts.load(`${w} 16px Pretendard`, '가'))) : Promise.resolve());
+  const inView = (el) => { const r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; };
+  function prepare(lang) {
+    const work = lang === 'ko' ? [koreanFonts()] : [];
+    document.querySelectorAll('[data-panel]').forEach((el) => {
+      if (!inView(el)) return;
+      const img = new Image();
+      img.sizes = el.sizes; img.srcset = STORE_IMAGES[lang][el.dataset.panel].srcset;
+      work.push(img.decode());
+    });
+    document.querySelectorAll('[data-video]').forEach((frame) => {
+      const { poster } = videoOf(frame.dataset.video, lang);
+      if (!inView(frame) || readyPosters.has(poster)) return;
+      const img = new Image();
+      img.src = poster;
+      work.push(img.decode().then(() => readyPosters.set(poster, img)));
+    });
+    return Promise.allSettled(work);
+  }
+  let latest = 0;
+  async function switchLang(lang) {
+    const mine = ++latest;
+    showPressed(lang); // 받는 동안에도 누른 게 바로 보이게
+    if (document.documentElement.lang === lang) return;
+    await Promise.race([prepare(lang), new Promise((done) => setTimeout(done, 900))]);
+    if (mine !== latest) return;
+    document.documentElement.classList.remove('opening'); // 새로 꽂은 제목이 시작 장면을 다시 하지 않게
+    applyLang(lang);
+  }
   document.querySelectorAll('.langs button').forEach((btn) => {
-    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+    btn.addEventListener('click', () => switchLang(btn.dataset.lang));
+    // 누르기 직전(마우스를 올림·손가락을 댐·탭 이동)부터 받는다.
+    ['pointerenter', 'pointerdown', 'focus'].forEach((type) => btn.addEventListener(type, () => prepare(btn.dataset.lang), { passive: true }));
   });
+  // 첫 화면이 다 뜬 뒤 남는 시간에 한글 글꼴을 받아 둔다(데이터 절약 모드면 누를 때).
+  addEventListener('load', () => setTimeout(() => { if (!navigator.connection?.saveData) koreanFonts().catch(() => {}); }, 600));
   // 기본 = 영어 (사용자 확정 2026-08-24). HTML 본문은 계속 한국어가 원본이라
   //   `I18N.ko` 를 DOM 에서 긁는 위 로직이 그대로 살아 있다 — 순서상 긁기가 먼저다.
   //   ⚠️ 정적 `<html lang="ko">` 는 그대로 둔다: JS 가 실패하면 본문이 한국어인데
