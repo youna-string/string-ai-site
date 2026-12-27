@@ -76,6 +76,7 @@ if (new URLSearchParams(location.search).get("lang") === "ko") document.head.app
     word-break: keep-all; /* 한국어: 단어 중간에서 안 끊기게 (라틴 텍스트엔 무영향) */
   }
   .wrap { max-width: 1020px; margin: 0 auto; padding: 0 22px; }
+  .keep { display: inline-block; }
   a { color: var(--accent-ink); text-decoration: none; }
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   img { max-width: 100%; height: auto; display: block; }
@@ -256,7 +257,7 @@ if (new URLSearchParams(location.search).get("lang") === "ko") document.head.app
     <div class="wrap"><div class="hero-copy">
       <p class="prelude" data-i18n="instruments">바이올린 · 비올라 · 첼로</p>
       <h1 data-i18n="heroH1">어디부터<br><em>연습할까?</em></h1>
-      <p class="sub" data-i18n="heroSub">한 소절을 연주하면 String AI가 음정과 박자를 듣고, 부족한 부분을 집중적으로 연습시켜요.</p>
+      <p class="sub" data-i18n="heroSub">한 소절을 연주하면 String AI가 <span class="keep">음정·박자·셈여림·음색·자세를 살펴보고,</span> <span class="keep">부족한 부분을 집중적으로 연습시켜요.</span></p>
       <div class="cta-row"><div class="store-btns">
           <a class="store-btn" href="https://apps.apple.com/app/id6787829281" target="_blank" rel="noopener">
             <span data-i18n="ctaStore">App Store</span>
@@ -540,7 +541,7 @@ if (new URLSearchParams(location.search).get("lang") === "ko") document.head.app
       t4: "Assign <b>class lessons</b> as well as pieces, with a start date and duration.",
       instruments: 'Violin · Viola · Cello', navListen: 'Watch a lesson', navMember: 'Membership', filmTime: '0:32',
       heroH1: "Where should<br>we <em>begin?</em>",
-      heroSub: "Play a phrase. String AI listens for pitch and rhythm, then has you focus on the parts that need work.",
+      heroSub: "Play a phrase. String AI checks your pitch, rhythm, dynamics, tone and posture, then has you focus on the parts that need work.",
       ctaStore: "App Store",
       ctaPlay: "Google Play",
       trustAge: 'Ages 4+', trustCat: 'Music', trustTrial: "7-day free trial. No automatic charge.",
@@ -627,7 +628,6 @@ if (new URLSearchParams(location.search).get("lang") === "ko") document.head.app
   function applyLang(lang) {
     if (!I18N[lang]) return;
     document.documentElement.lang = lang;
-    document.querySelector('meta[name="description"]').content = I18N[lang].heroSub;
     document.querySelectorAll('[data-panel]').forEach((el) => {
       const shot = STORE_IMAGES[lang][el.dataset.panel];
       el.srcset = shot.srcset;
@@ -638,6 +638,7 @@ if (new URLSearchParams(location.search).get("lang") === "ko") document.head.app
       const v = I18N[lang][el.dataset.i18n];
       if (v !== undefined) el.innerHTML = v;
     });
+    document.querySelector('meta[name="description"]').content = document.querySelector('[data-i18n="heroSub"]').textContent;
     document.querySelectorAll('[data-i18n-alt]').forEach((el) => {
       const v = I18N[lang][el.dataset.i18nAlt];
       if (v !== undefined) el.alt = v;
@@ -665,15 +666,43 @@ if (new URLSearchParams(location.search).get("lang") === "ko") document.head.app
     });
     return Promise.allSettled(work);
   }
-  let latest = 0;
+  // 바뀔 때는 글과 화면이 스르르 사라졌다가 새 언어로 떠오른다. 배경과 바이올린은 그대로 있다.
+  //   움직임을 줄이라고 해 둔 기기에서는 바로 바꾼다.
+  const lessMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const blocksInView = () => [...document.querySelectorAll('.top nav, main .wrap, footer .wrap')].filter(inView);
+  const fade = (blocks, frames, options) => (lessMotion.matches || !Element.prototype.animate ? [] : blocks.map((el) => el.animate(frames, options)));
+  const ended = (runs) => Promise.allSettled(runs.map((run) => run.finished));
+  // 언어마다 줄 수가 달라 위쪽 길이가 바뀐다 — 보고 있던 자리를 붙잡아 둔다.
+  function keepPlace(change) {
+    const middle = innerHeight / 2;
+    const here = scrollY > 0 && [...document.querySelectorAll('main section, footer')].find((el) => { const r = el.getBoundingClientRect(); return r.top <= middle && r.bottom > middle; });
+    if (!here) { change(); return; }
+    const before = here.getBoundingClientRect();
+    change();
+    const after = here.getBoundingClientRect();
+    scrollBy({ top: after.top + ((middle - before.top) / before.height) * after.height - middle, behavior: 'instant' });
+  }
+  let wanted = null;
+  let turning = false;
   async function switchLang(lang) {
-    const mine = ++latest;
+    wanted = lang;
     showPressed(lang); // 받는 동안에도 누른 게 바로 보이게
-    if (document.documentElement.lang === lang) return;
-    await Promise.race([prepare(lang), new Promise((done) => setTimeout(done, 900))]);
-    if (mine !== latest) return;
-    document.documentElement.classList.remove('opening'); // 새로 꽂은 제목이 시작 장면을 다시 하지 않게
-    applyLang(lang);
+    if (turning) return; // 바뀌는 중에 또 누르면 끝난 뒤 마지막에 누른 쪽으로 간다
+    turning = true;
+    try {
+      while (document.documentElement.lang !== wanted) {
+        await Promise.race([prepare(wanted), new Promise((done) => setTimeout(done, 900))]);
+        const out = fade(blocksInView(), [{ opacity: 0 }], { duration: 190, easing: 'ease-in', fill: 'forwards' });
+        await ended(out);
+        keepPlace(() => {
+          document.documentElement.classList.remove('opening'); // 새로 꽂은 제목이 시작 장면을 다시 하지 않게
+          applyLang(wanted);
+        });
+        const back = fade(blocksInView(), [{ opacity: 0, translate: '0 8px' }, {}], { duration: 420, easing: 'cubic-bezier(.2, .7, .2, 1)' });
+        out.forEach((run) => run.cancel());
+        await ended(back);
+      }
+    } finally { turning = false; }
   }
   document.querySelectorAll('.langs button').forEach((btn) => {
     btn.addEventListener('click', () => switchLang(btn.dataset.lang));

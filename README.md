@@ -53,7 +53,9 @@ The opening image is preloaded from the link with ID `hero-preload`. After the w
 
 ## Switching language
 
-Everything changes in one step. `switchLang()` marks the button at once, waits for the Korean fonts and the pictures now on screen (900 ms at most), then calls `applyLang()`. The fonts are fetched ahead of time, 600 ms after the page has loaded (skipped in data-saver mode) and again on hover, touch or focus. Without this the Bold font (800 KB, not subset because of its licence) starts downloading at the click and the text changes twice. `switchLang()` also removes the `opening` class, so a new heading never replays the opening.
+`switchLang()` marks the button at once, waits for the Korean fonts and the pictures now on screen (900 ms at most), fades the words and screens out (190 ms), calls `applyLang()` while nothing is visible, then fades the new language in (420 ms). The paper, the violin and the coloured bands stay still. `keepPlace()` holds the section being read, because the two languages differ in length. A second press during the change is followed when the change ends. Devices set to reduce motion change at once.
+
+The fonts are fetched ahead of time, 600 ms after the page has loaded (skipped in data-saver mode) and again on hover, touch or focus. Without this the Bold font (800 KB, not subset because of its licence) starts downloading at the click and the text changes twice. `switchLang()` also removes the `opening` class, so a new heading never replays the opening.
 
 ## Practice screens
 
