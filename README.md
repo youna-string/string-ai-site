@@ -2,6 +2,8 @@
 
 Static GitHub Pages site for `stringaiapp.com` (`CNAME`). No framework build or hosting migration. `consent/`, `reset-password/`, existing videos, and legal/store destinations retain their existing roles.
 
+`ko/` is the short Korean address for sharing (`stringaiapp.com/ko`). It only forwards to `/?lang=ko`; the landing page itself stays one file.
+
 ## Screenshots
 
 The landing page uses the approved cream/charcoal/gold-ring posters, each once (placement: "Practice screens" below). The poster already contains its device frame and gold halo, so the website adds neither another frame nor rotation. CSS only crops the poster heading and logo.
